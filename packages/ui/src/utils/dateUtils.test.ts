@@ -8,6 +8,13 @@ describe('Relative date', () => {
         today: 'today',
         yesterday: 'yesterday',
     };
+    // CQDG-1757 freeze the clock so results don't depend on when the suite runs
+    beforeEach(() => {
+        jest.useFakeTimers().setSystemTime(new Date(2026, 5, 15, 14, 0, 0));
+    });
+    afterEach(() => {
+        jest.useRealTimers();
+    });
     test('should return now', () => {
         const date = new Date();
         expect(getRelativeDate(date, format)).toEqual('now');
@@ -43,7 +50,7 @@ describe('Relative date', () => {
         today.setHours(9, 0, 0, 0);
         expect(getRelativeDate(today, formatAm)).toMatch(/am/);
     });
-    test('should return am', () => {
+    test('should not return am in fr', () => {
         const formatAm = {
             today: 'today {ampm}',
         };
