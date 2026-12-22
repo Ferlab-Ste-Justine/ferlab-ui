@@ -1,3 +1,6 @@
+### 10.35.8 2026-12-22
+- fix: CQDG-1683 remove vulnerable dependencies npm and query-string
+
 ### 10.35.7 2026-06-30
 - fix: SJIP-1577 update select tag render style
 
