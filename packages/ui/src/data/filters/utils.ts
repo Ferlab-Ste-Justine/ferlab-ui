@@ -1,7 +1,6 @@
 import { ReactNode } from 'react';
 import { isEmpty } from 'lodash';
 import get from 'lodash/get';
-import qs from 'query-string';
 
 import {
     IFacetDictionary,
@@ -15,11 +14,11 @@ import { BooleanOperators } from '../sqon/operators';
 import { ISyntheticSqon, TSqonGroupOp, TSyntheticSqonContent } from '../sqon/types';
 import { createSQONFromFilters, isReference } from '../sqon/utils';
 
+import { parseQueryString, stringifyQuery, TParsedQuery } from './queryString';
 import { isRangeAgg } from './Range';
 
-// eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
-export const getQueryParams = (search: string | null = null) =>
-    search ? qs.parse(search) : qs.parse(window.location.search);
+export const getQueryParams = (search: string | null = null): TParsedQuery =>
+    parseQueryString(search || window.location.search);
 
 /** @deprecated */
 // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
@@ -110,10 +109,10 @@ export const updateQueryParam = (history: any, key: string, value: any): void =>
 
     if (history) {
         history.push({
-            search: `?${qs.stringify(query)}`,
+            search: `?${stringifyQuery(query)}`,
         });
     } else {
-        window.location.search = `?${qs.stringify(query)}`;
+        window.location.search = `?${stringifyQuery(query)}`;
     }
 };
 
@@ -213,7 +212,7 @@ export const createQueryParams = (queryParams: IQueryParams): string => {
         }
     }
 
-    return `?${qs.stringify(query)}`;
+    return `?${stringifyQuery(query)}`;
 };
 
 interface IGetFilterGroup {
